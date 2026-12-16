@@ -1,0 +1,27 @@
+# Reusable network module
+module "network" {
+  source = "../../modules/network"
+
+  name     = "shoplite-prod"
+  vpc_cidr = "10.20.0.0/16"
+
+  public_subnet_cidrs = [
+    "10.20.1.0/24",
+    "10.20.2.0/24"
+  ]
+}
+
+# Reusable compute module
+module "compute" {
+  source = "../../modules/compute"
+
+  name           = "shoplite-prod"
+  vpc_id         = module.network.vpc_id
+  subnet_ids     = module.network.public_subnet_ids
+  instance_type  = "t3.micro"
+  instance_count = 2
+
+  http_cidrs = ["0.0.0.0/0"]
+
+  depends_on = [module.network]
+}
