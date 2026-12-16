@@ -1,57 +1,98 @@
 output "environment" {
-  description = "Deployment environment"
-  value       = "dev"
+  value = "dev"
 }
 
 output "vpc_id" {
-  description = "Development VPC ID"
-  value       = module.network.vpc_id
+  value = module.network.vpc_id
 }
 
 output "vpc_cidr" {
-  description = "Development VPC CIDR"
-  value       = module.network.vpc_cidr
+  value = module.network.vpc_cidr
 }
 
 output "public_subnet_ids" {
-  description = "Public subnet IDs"
-  value       = module.network.public_subnet_ids
+  value = module.network.public_subnet_ids
 }
 
-output "public_subnet_cidrs" {
-  description = "Public subnet CIDR blocks"
-  value       = module.network.public_subnet_cidrs
+output "private_subnet_ids" {
+  value = module.network.private_subnet_ids
+}
+
+output "database_subnet_ids" {
+  value = module.network.database_subnet_ids
 }
 
 output "availability_zones" {
-  description = "Availability Zones used by the network"
-  value       = module.network.availability_zones
+  value = module.network.availability_zones
 }
 
-output "internet_gateway_id" {
-  description = "Internet gateway ID"
-  value       = module.network.internet_gateway_id
+output "nat_gateway_id" {
+  value = module.network.nat_gateway_id
 }
 
-output "public_route_table_id" {
-  description = "Public route table ID"
-  value       = module.network.public_route_table_id
+output "repository_urls" {
+  value = module.ecr.repository_urls
 }
 
-output "security_group_id" {
-  description = "Web security group ID"
-  value       = module.compute.security_group_id
+output "url" {
+  description = "ShopLite storefront URL"
+  value       = "http://${module.web.alb_dns_name}"
 }
 
-output "public_ips" {
-  description = "Public IPv4 addresses of web instances"
-  value       = module.compute.public_ips
+output "alb_arn" {
+  value = module.web.alb_arn
 }
 
-output "website_urls" {
-  description = "HTTP URLs of the Nginx websites"
-  value = [
-    for ip in module.compute.public_ips :
-    "http://${ip}"
-  ]
+output "target_group_arn" {
+  value = module.web.target_group_arn
+}
+
+output "asg_name" {
+  value = module.web.asg_name
+}
+
+output "app_security_group_id" {
+  value = module.web.app_security_group_id
+}
+
+output "alb_security_group_id" {
+  value = module.web.alb_security_group_id
+}
+
+output "launch_template_id" {
+  value = module.web.launch_template_id
+}
+
+output "launch_template_version" {
+  value = module.web.launch_template_version
+}
+
+output "instance_role_name" {
+  value = module.web.instance_role_name
+}
+
+output "db_endpoint" {
+  description = "PostgreSQL database hostname"
+  value       = module.database.endpoint
+}
+
+output "db_secret_arn" {
+  description = "RDS-managed master credentials secret ARN"
+  value       = module.database.master_secret_arn
+}
+
+output "db_identifier" {
+  value = module.database.identifier
+}
+
+output "db_port" {
+  value = module.database.port
+}
+
+output "db_security_group_id" {
+  value = module.database.security_group_id
+}
+
+output "db_name" {
+  value = module.database.database_name
 }

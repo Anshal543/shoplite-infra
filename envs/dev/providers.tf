@@ -7,7 +7,7 @@ provider "aws" {
       Environment = "dev"
       Owner       = "Anshal"
       ManagedBy   = "Terraform"
-      Lab         = "IaC-Lab-5"
+      Lab         = "IaC-Lab-6"
     }
   }
 }

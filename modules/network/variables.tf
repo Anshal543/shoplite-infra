@@ -28,3 +28,21 @@ variable "public_subnet_cidrs" {
     error_message = "Provide at least one valid IPv4 subnet CIDR."
   }
 }
+
+variable "private_subnet_cidrs" {
+  description = "Private application subnet CIDR blocks"
+  type        = list(string)
+  default     = []
+}
+
+variable "database_subnet_cidrs" {
+  description = "Isolated database subnet CIDR blocks"
+  type        = list(string)
+  default     = []
+}
+
+variable "enable_nat_gateway" {
+  description = "Enable a single NAT gateway for private subnets"
+  type        = bool
+  default     = false
+}

@@ -1,0 +1,77 @@
+#!/bin/bash
+set -euo pipefail
+
+exec > >(tee -a /var/log/shoplite-bootstrap.log) 2>&1
+
+echo "=== SHOPLITE BOOTSTRAP STARTED ==="
+date -u
+
+REGION="${aws_region}"
+REPO="${repository_url}"
+REGISTRY="${registry}"
+IMAGE="${repository_url}:${frontend_tag}"
+
+echo "Installing Docker"
+
+for attempt in $(seq 1 12); do
+  if dnf install -y docker; then
+    break
+  fi
+  sleep 10
+done
+
+command -v docker
+command -v aws
+
+systemctl enable --now docker
+systemctl enable --now amazon-ssm-agent
+
+echo "Authenticating and pulling image"
+
+PULL_OK=false
+
+for attempt in $(seq 1 20); do
+  if aws ecr get-login-password --region "$REGION" |
+     docker login --username AWS --password-stdin "$REGISTRY"; then
+
+    if docker pull "$IMAGE"; then
+      PULL_OK=true
+      break
+    fi
+  fi
+
+  sleep 15
+done
+
+if [ "$PULL_OK" != "true" ]; then
+  echo "ERROR: Unable to pull frontend image"
+  exit 1
+fi
+
+docker rm -f shoplite-frontend 2>/dev/null || true
+
+docker run -d \
+  --name shoplite-frontend \
+  --restart unless-stopped \
+  -p 80:80 \
+  "$IMAGE"
+
+docker logout "$REGISTRY"
+
+docker ps
+
+echo "=== LOCAL HEALTH CHECK ==="
+
+for attempt in $(seq 1 12); do
+  if curl -fsS http://127.0.0.1/ > /dev/null; then
+    echo "SHOPLITE HEALTH CHECK PASSED"
+    break
+  fi
+  sleep 5
+done
+
+curl -fsS http://127.0.0.1/ > /dev/null
+
+echo "Deployed image: $IMAGE"
+echo "=== SHOPLITE BOOTSTRAP COMPLETE ==="
+date -u
