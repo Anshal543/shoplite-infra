@@ -8,11 +8,5 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket       = "shoplite-tfstate-248189899828-ap-south-1"
-    key          = "envs/dev/terraform.tfstate"
-    region       = "ap-south-1"
-    encrypt      = true
-    use_lockfile = true
-  }
+  backend "s3" {}
 }

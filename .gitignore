@@ -50,3 +50,6 @@ evidence/
 # IDE files
 .vscode/
 .idea/
+
+# Reusable child module provider lock files
+modules/**/.terraform.lock.hcl

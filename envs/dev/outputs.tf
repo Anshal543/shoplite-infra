@@ -1,8 +1,3 @@
-output "environment" {
-  description = "Deployment environment"
-  value       = "dev"
-}
-
 output "vpc_id" {
   description = "Development VPC ID"
   value       = module.network.vpc_id
@@ -54,4 +49,14 @@ output "website_urls" {
     for ip in module.compute.public_ips :
     "http://${ip}"
   ]
+}
+
+output "environment" {
+  description = "Deployment environment"
+  value       = var.environment
+}
+
+output "release" {
+  description = "Application release"
+  value       = var.release
 }

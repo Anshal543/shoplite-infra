@@ -2,7 +2,7 @@
 module "network" {
   source = "../../modules/network"
 
-  name     = "shoplite-prod"
+  name     = "shoplite-${var.environment}"
   vpc_cidr = "10.20.0.0/16"
 
   public_subnet_cidrs = [
@@ -13,13 +13,17 @@ module "network" {
 
 # Reusable compute module
 module "compute" {
+  ami_id = var.ami_id
   source = "../../modules/compute"
 
-  name           = "shoplite-prod"
+  name           = "shoplite-${var.environment}"
   vpc_id         = module.network.vpc_id
   subnet_ids     = module.network.public_subnet_ids
   instance_type  = "t3.micro"
   instance_count = 2
+
+  environment = var.environment
+  release     = var.release
 
   http_cidrs = ["0.0.0.0/0"]
 
