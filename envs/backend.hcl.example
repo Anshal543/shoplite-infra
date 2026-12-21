@@ -1,0 +1,4 @@
+bucket       = "REPLACE-WITH-YOUR-TERRAFORM-STATE-BUCKET"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true

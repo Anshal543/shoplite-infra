@@ -1,0 +1,64 @@
+#cloud-config
+
+package_update: true
+
+packages:
+  - nginx
+
+write_files:
+  - path: /opt/shoplite/index.html
+    owner: root:root
+    permissions: '0644'
+    content: |
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ShopLite - ${environment}</title>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 60px 20px;
+          }
+          .container {
+            background: #1e293b;
+            max-width: 700px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 16px;
+          }
+          h1 { color: #38bdf8; }
+          .success { color: #4ade80; }
+          .release {
+            font-size: 32px;
+            color: #fbbf24;
+            font-weight: bold;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <h1>ShopLite Infrastructure</h1>
+          <h2>IaC Lab 7 - Environment Promotion</h2>
+          <p class="success">Nginx deployment successful</p>
+          <p>Environment: ${environment}</p>
+          <p class="release">Release: ${release}</p>
+          <p>Instance index: ${instance_index}</p>
+          <hr>
+          <p>Student: Syed Anshal Ali Shah</p>
+          <p>Instructor: Haroon Khan</p>
+          <p>PSEB DevOps Bootcamp</p>
+          <p>Provisioned using Terraform and cloud-init</p>
+        </div>
+      </body>
+      </html>
+
+runcmd:
+  - [install, -m, "0644", /opt/shoplite/index.html, /usr/share/nginx/html/index.html]
+  - [systemctl, enable, --now, nginx]
+
+final_message: "ShopLite cloud-init deployment completed."

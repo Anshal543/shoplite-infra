@@ -4,10 +4,10 @@ provider "aws" {
   default_tags {
     tags = {
       Project     = "ShopLite"
-      Environment = "prod"
+      Environment = var.environment
       Owner       = "Anshal"
       ManagedBy   = "Terraform"
-      Lab         = "IaC-Lab-5"
+      Lab         = "IaC-Lab-7"
     }
   }
 }

@@ -51,3 +51,33 @@ variable "http_cidrs" {
     error_message = "HTTP CIDRs must be valid IPv4 CIDR blocks."
   }
 }
+
+variable "environment" {
+  description = "Deployment environment: dev, staging or prod"
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "staging", "prod"], var.environment)
+    error_message = "Environment must be dev, staging or prod."
+  }
+}
+
+variable "release" {
+  description = "Application release version"
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]+\\.[0-9]+(\\.[0-9]+)?$", var.release))
+    error_message = "Release must be a valid version such as 1.0 or 1.1."
+  }
+}
+
+variable "ami_id" {
+  description = "Explicit AMI ID for reproducible deployments"
+  type        = string
+
+  validation {
+    condition     = can(regex("^ami-[0-9a-f]+$", var.ami_id))
+    error_message = "Provide a valid EC2 AMI ID."
+  }
+}
