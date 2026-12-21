@@ -1,6 +1,6 @@
 # Reusable network module
 module "network" {
-  source = "../../modules/network"
+  source       = "../../modules/network"
 
   name     = "shoplite-${var.environment}"
   vpc_cidr = "10.10.0.0/16"
