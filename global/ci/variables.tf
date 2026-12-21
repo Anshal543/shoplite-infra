@@ -13,3 +13,8 @@ variable "aws_region" {
   type        = string
   default     = "ap-south-1"
 }
+
+variable "github_oidc_subject_prefix" {
+  description = "GitHub OIDC repository identity including immutable IDs"
+  type        = string
+}
