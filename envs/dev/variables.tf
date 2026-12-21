@@ -7,7 +7,7 @@ variable "environment" {
 variable "release" {
   description = "ShopLite application release"
   type        = string
-  default     = "1.1"
+  default     = "1.2"
 }
 
 
